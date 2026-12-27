@@ -2,23 +2,21 @@
 
 > 🌐 **Languages**: [简体中文](../../README.md) | **English** | [日本語](./README.ja.md) | [한국어](./README.ko.md)
 
-A minimal, editorial-style personal portfolio and online resume website built with pure native HTML5 and CSS3—zero build tools or external framework dependencies required. Designed around the positioning of **Yu Zhenghui · AI Product Operations**, it presents core competencies, representative projects, skill sets, community events, honors, and contact channels on a single responsive page.
+Live Site: https://zhenghuiyu06.github.io/personal-portfolio-site/
+
+An editorial-style minimalist personal portfolio and online resume built with pure native HTML5 and CSS3—zero frameworks, zero build tools, ready out of the box. Centered around **Digital Humanities × AI Product Operations**, this responsive single-page site showcases core capabilities, 13 featured projects & open-source Agent Skills, tech stack, industry events, and honors.
 
 ---
 
-## ✨ Key Highlights
+## ✨ Highlights
 
-- **Editorial Minimalist Aesthetic**: Crafted with a warm off-white palette (`#FAFAF7` / `#F2F2ED`) paired with deep forest green accents (`#1A5C48`), combining `Cormorant Garamond` serif display typography with `Outfit` sans-serif body text for a clean, magazine-like reading experience.
-- **Zero-Dependency Native Architecture**: All layout, styling, and interactive transitions live inside a single [index.html](../../index.html) file alongside static image assets—no Node.js build pipeline or third-party JS frameworks needed.
-- **Structured Portfolio Sections**:
-  - **Frosted-Glass Navigation (`nav`)**: Fixed top bar with `backdrop-filter: blur(24px)` and smooth anchor scrolling.
-  - **Hero & Metrics Bar (`.hero` & `.stats-bar`)**: Two-column introduction with an organic-shaped portrait frame, role statement, call-to-action buttons, and key achievement statistics.
-  - **Core Competencies Grid (`.abilities-grid`)**: Two-column cards featuring numbered indices, bilingual subtitles, and subtle gradient hover micro-interactions.
-  - **Categorized Project Showcase (`.projects-grid`)**: Grouped project cards equipped with category badges (National / Award / Solo Build / Open Source), screenshots, tech tags, and external links.
-  - **Skills Matrix (`.skills-grid`)**: Four-column pill-based skill taxonomy for rapid scanning.
-  - **Events & Honors (`.events-grid` & `.honors-row`)**: Visual cards highlighting industry/community event participation and awards.
-  - **High-Contrast Footer (`footer`)**: Dark-themed footer summarizing contact channels.
-- **Responsive & Motion-Enhanced**: Built with CSS Grid, Flexbox, and `@media (max-width: 900px)` breakpoints for desktop and mobile devices, enhanced with smooth `cubic-bezier` entrance animations and scroll-reveal transitions.
+- **Editorial Minimalist Aesthetic**: Warm paper-ivory palette (`#FAFAF7` / `#F2F2ED`) paired with deep forest emerald (`#1A5C48`), using `Cormorant Garamond` display serif and `Outfit` geometric sans-serif typography.
+- **Zero-Dependency Architecture**: All markup, styles, and interactive scripts live inside [index.html](../../index.html) alongside static media in `images/`, requiring no bundler or Node.js setup.
+- **13 Curated Projects Across 3 Filterable Categories**:
+  - **📜 Digital Humanities & Interactive Narrative (4)**: *Shancheng Youjie* (WAKEATHON 2027 interactive WebGL2 game), *Zhang Jian Poetry Trail & Spatiotemporal Compass*, National Social Science Fund *Erya* Ontology, and `ancientbooks-fetch`.
+  - **⚡ AI Products & Business Practice (5)**: `HangTodo · Bookmark Edition` (native macOS Swift app), *Vocabulary Recall Room* (local-first OCR + spaced repetition), `JobQuest Companion`, *T-Virus Social* (Hackathon 3rd Prize), and *Gaokao Advisory* (100% satisfaction solo business).
+  - **🧩 Open-Source Agent Skills Ecosystem (4)**: `youtube-material-research-skill`, `image-story-video-wizard`, `lower-english-ai-rate`, and `kaoyan-english-one-distill`.
+- **Responsive & Smooth Interactions**: Interactive category filter bar, frosted-glass sticky navigation, adaptive CSS Grid layouts, and `IntersectionObserver` scroll reveal animations.
 
 ---
 
@@ -26,69 +24,36 @@ A minimal, editorial-style personal portfolio and online resume website built wi
 
 ```text
 personal-portfolio-site/
-├── index.html                   # Single-page portfolio entry (HTML5 + embedded CSS & scripts)
-├── images/                      # Structured visual assets for portrait, projects, and events
-│   ├── avatar.jpg               # Profile portrait
-│   ├── erya.png                 # Project showcase preview
-│   ├── zhangjian-viz.png        # Project showcase preview (Zhang Jian footprint visualization)
-│   ├── ancientbooks-fetch.png   # Project showcase preview (Ancient books tool)
-│   ├── jd-resume.png            # Project showcase preview (JD & resume tool)
-│   ├── tvirus-1.png             # Project showcase preview
-│   ├── 2050-people.jpg          # Event highlight photo
-│   └── dingtalk.jpg             # Event highlight photo
-├── avatar.jpg                   # Root-level image copy for compatibility
-├── 2050-people.jpg              # Root-level image copy
-├── dingtalk.jpg                 # Root-level image copy
-├── erya.png                     # Root-level image copy
-├── tvirus-1.png                 # Root-level image copy
-└── README.md                    # Project documentation
+├── index.html                   # Single-page portfolio entry (HTML5 + inline CSS & JS)
+├── images/                      # Avatar, project covers, and event photos
+│   ├── avatar.jpg
+│   ├── shancheng-youjie.jpg     # Shancheng Youjie gameplay cover
+│   ├── zhangjian-viz.png        # Zhang Jian Poetry Trail visual
+│   ├── erya.png                 # Erya ontology Leaf-Writer screenshot
+│   ├── ancientbooks-fetch.png
+│   ├── jd-resume.png            # JobQuest Companion screenshot
+│   ├── tvirus-1.png
+│   ├── 2050-people.jpg
+│   └── dingtalk.jpg
+├── docs/i18n/                   # English, Japanese, and Korean READMEs
+└── README.md                    # Primary Simplified Chinese README
 ```
 
 ---
 
 ## 🚀 Quick Start
 
-### 1. Clone the Repository
-
 ```bash
 git clone https://github.com/zhenghuiyu06/personal-portfolio-site.git
 cd personal-portfolio-site
-```
-
-### 2. Preview Locally
-
-Since this is a pure static site, you can open [index.html](../../index.html) directly in any modern browser, or serve it via a lightweight local HTTP server:
-
-```bash
-# Using Python 3 built-in HTTP server
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000` in your browser.
+Open `http://localhost:8000` in your browser (or open [index.html](../../index.html) directly).
 
 ---
 
 ## 🌐 Deployment
 
-This repository can be deployed out of the box to any static hosting platform without a build command:
-
-- **GitHub Pages**: Go to repository **Settings → Pages**, select branch `main` and folder `/ (root)`, then save.
-- **Vercel / Netlify / Cloudflare Pages**: Import the GitHub repository, leave the **Build Command** empty, and set the **Output Directory** to `.` (root).
-
----
-
-## 🛠️ Tech Stack
-
-- **Markup & Styling**: Semantic HTML5, Modern CSS3 (Custom Properties / CSS Variables, CSS Grid, Flexbox, `backdrop-filter`, Keyframe Animations)
-- **Typography**: Google Fonts (`Cormorant Garamond` & `Outfit`)
-- **Deployment**: Pure static assets compatible with GitHub Pages and mainstream CDNs
-
----
-
-## 🎨 Customization Guide
-
-To adapt this template for your own portfolio:
-
-1. **Theme Colors**: Edit the `:root` CSS variables at the top of [index.html](../../index.html) (such as `--bg`, `--accent`, `--accent-light`, and `--max`).
-2. **Content & Projects**: Update the text, badges, tags, and links inside the Hero, Abilities, Projects, Skills, Events, and Footer sections in [index.html](../../index.html).
-3. **Visual Assets**: Replace the portrait, project screenshots, and event photos inside the `images/` directory and update the corresponding `src` attributes.
+Hosted live on **GitHub Pages** from the `main` branch root:
+https://zhenghuiyu06.github.io/personal-portfolio-site/

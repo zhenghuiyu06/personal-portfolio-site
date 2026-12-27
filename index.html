@@ -10,7 +10,7 @@
 :root{--bg:#FAFAF7;--bg2:#F2F2ED;--white:#FFFFFF;--text:#141412;--text2:#6A6A65;--text3:#9A9A95;--accent:#1A5C48;--accent2:#0F4535;--accent-light:#EBF7F1;--border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.12);--radius:18px;--max:1080px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{font-family:'Outfit',-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 
 nav{position:fixed;inset:0 0 auto;z-index:200;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);background:rgba(250,250,247,0.82);border-bottom:0.5px solid var(--border2)}
 .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;text-decoration:none;color:var(--text)}
@@ -40,7 +40,8 @@ nav{position:fixed;inset:0 0 auto;z-index:200;height:60px;display:flex;align-ite
 .badge-sub{font-size:0.7rem;color:var(--text2);font-weight:300}
 
 .stats-bar{grid-column:1/-1;display:flex;border-top:0.5px solid var(--border2);margin-top:1rem;opacity:0;animation:up 0.9s cubic-bezier(.22,.68,0,1.2) 0.9s forwards}
-.stat{flex:1;padding:1.75rem 0;border-right:0.5px solid var(--border)}
+.stat{flex:1;padding:1.75rem 1rem 1.75rem 0;border-right:0.5px solid var(--border)}
+.stat:not(:first-child){padding-left:1.5rem}
 .stat:last-child{border-right:none}
 .stat-num{font-family:'Cormorant Garamond',serif;font-size:2.25rem;font-weight:700;line-height:1;color:var(--accent);margin-bottom:0.35rem}
 .stat-label{font-size:0.75rem;font-weight:400;color:var(--text2)}
@@ -61,27 +62,52 @@ nav{position:fixed;inset:0 0 auto;z-index:200;height:60px;display:flex;align-ite
 
 .projects-bg{background:var(--bg2);padding:7rem 0}
 .projects-inner{max-width:var(--max);margin:0 auto;padding:0 2.5rem}
-.project-group{margin-bottom:3.5rem}
+.projects-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;margin-bottom:3rem}
+.projects-head .section-title{margin-bottom:0}
+.project-filters{display:flex;flex-wrap:wrap;gap:0.5rem}
+.filter-btn{font-family:inherit;font-size:0.76rem;font-weight:400;padding:0.45rem 1rem;border-radius:100px;border:0.5px solid var(--border2);background:var(--white);color:var(--text2);cursor:pointer;transition:all 0.2s}
+.filter-btn:hover{border-color:var(--accent);color:var(--accent)}
+.filter-btn.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+.project-group{margin-bottom:3.75rem}
+.project-group:last-child{margin-bottom:0}
+.project-group.hidden{display:none}
 .group-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem}
 .group-tag{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);padding:0.375rem 1rem;background:var(--white);border:0.5px solid var(--border2);border-radius:100px;white-space:nowrap}
 .group-line{flex:1;height:0.5px;background:var(--border2)}
-.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem}
+.projects-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
 .project-card{background:var(--white);border:0.5px solid var(--border2);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:all 0.3s cubic-bezier(.22,.68,0,1.2)}
 .project-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.07);border-color:rgba(26,92,72,0.25)}
-.project-img{width:100%;height:200px;object-fit:cover;object-position:top;display:block;background:var(--bg2)}
-.project-img-placeholder{width:100%;height:200px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.project-img{width:100%;height:210px;object-fit:cover;object-position:top center;display:block;background:var(--bg2)}
+.projects-grid-2 .project-img{height:230px}
+.project-cover-svg{width:100%;height:210px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-bottom:0.5px solid var(--border)}
+.cover-bookmark{background:linear-gradient(135deg,#F6F1E7 0%,#E9F2EC 100%)}
+.cover-vocab{background:linear-gradient(135deg,#EBF5F0 0%,#F5F3EC 100%)}
+.cover-gaokao{background:linear-gradient(135deg,#F4EFE6 0%,#EDF2F7 100%)}
 .project-body{padding:1.5rem;display:flex;flex-direction:column;gap:0.75rem;flex:1}
 .project-badge{display:inline-flex;align-items:center;gap:0.375rem;font-size:0.68rem;font-weight:500;letter-spacing:0.04em;padding:0.3rem 0.75rem;border-radius:100px;align-self:flex-start}
 .badge-national{background:#EBF0FF;color:#1A3E9A}
 .badge-award{background:#FFF5E0;color:#8B5A00}
 .badge-solo{background:var(--accent-light);color:var(--accent)}
 .badge-open{background:#F0F0F0;color:#444}
+.badge-new{background:#1A5C48;color:#FAFAF7}
 .project-name{font-size:1.05rem;font-weight:500;line-height:1.35}
 .project-desc{font-size:0.84rem;color:var(--text2);line-height:1.8;font-weight:300;flex:1}
 .project-tags{display:flex;flex-wrap:wrap;gap:0.375rem}
 .tag{font-size:0.68rem;font-weight:400;padding:0.2rem 0.625rem;background:var(--bg2);color:var(--text2);border-radius:100px}
-.project-link{display:inline-flex;align-items:center;gap:0.375rem;font-size:0.78rem;color:var(--accent);text-decoration:none;font-weight:500;margin-top:0.25rem;transition:gap 0.2s}
+.project-links{display:flex;align-items:center;gap:1.15rem;flex-wrap:wrap;margin-top:0.25rem}
+.project-link{display:inline-flex;align-items:center;gap:0.375rem;font-size:0.78rem;color:var(--accent);text-decoration:none;font-weight:500;transition:gap 0.2s}
 .project-link:hover{gap:0.625rem}
+.project-link-muted{color:var(--text2);font-weight:400}
+.project-link-muted:hover{color:var(--accent)}
+
+.skills-showcase-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.skill-project-card{background:var(--white);border:0.5px solid var(--border2);border-radius:var(--radius);padding:1.5rem 1.65rem;display:flex;flex-direction:column;gap:0.75rem;transition:all 0.3s cubic-bezier(.22,.68,0,1.2)}
+.skill-project-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(0,0,0,0.06);border-color:rgba(26,92,72,0.3)}
+.skill-card-top{display:flex;align-items:center;justify-content:space-between;gap:0.75rem}
+.skill-card-slug{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.72rem;color:var(--accent);background:var(--accent-light);padding:0.25rem 0.65rem;border-radius:100px}
 
 .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
 .skill-group-name{font-size:0.68rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
@@ -114,7 +140,7 @@ footer{background:var(--text);color:rgba(255,255,255,0.9);padding:5rem 2.5rem 3r
 .contact-label{font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:0.5rem}
 .contact-value{font-size:0.875rem;color:rgba(255,255,255,0.85);text-decoration:none;font-weight:300;transition:color 0.2s}
 a.contact-value:hover{color:#5DCAA5}
-.footer-bottom{margin-top:3.5rem;padding-top:2rem;border-top:0.5px solid rgba(255,255,255,0.06);font-size:0.72rem;color:rgba(255,255,255,0.2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem}
+.footer-bottom{margin-top:3.5rem;padding-top:2rem;border-top:0.5px solid rgba(255,255,255,0.06);font-size:0.72rem;color:rgba(255,255,255,0.25);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem}
 
 .fi{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
 .fi.on{opacity:1;transform:translateY(0)}
@@ -127,12 +153,10 @@ a.contact-value:hover{color:#5DCAA5}
   .avatar-wrap{width:260px;height:300px}
   .stats-bar{flex-direction:column}
   .stat{border-right:none;border-bottom:0.5px solid var(--border);padding:1.25rem 0}
+  .stat:not(:first-child){padding-left:0}
   .stat:last-child{border-bottom:none}
-  .abilities-grid{grid-template-columns:1fr}
-  .projects-grid{grid-template-columns:1fr}
+  .abilities-grid,.projects-grid,.projects-grid-2,.skills-showcase-grid,.events-grid,.honors-row{grid-template-columns:1fr}
   .skills-grid{grid-template-columns:repeat(2,1fr)}
-  .events-grid{grid-template-columns:1fr}
-  .honors-row{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:repeat(2,1fr)}
   .footer-top{flex-direction:column;align-items:flex-start}
   .footer-cta-text{text-align:left}
@@ -157,6 +181,7 @@ a.contact-value:hover{color:#5DCAA5}
   <ul class="nav-links">
     <li><a href="#abilities">能力</a></li>
     <li><a href="#projects">项目</a></li>
+    <li><a href="#skills">技能</a></li>
     <li><a href="#community">参与</a></li>
     <li><a href="#contact">联系</a></li>
   </ul>
@@ -171,6 +196,7 @@ a.contact-value:hover{color:#5DCAA5}
     <blockquote class="hero-slogan">用前沿 AI 杠杆撬动效率，做从需求洞察到业务落地的闭环操盘手。</blockquote>
     <div class="hero-actions">
       <a href="#projects" class="btn-primary">查看我的项目 →</a>
+      <a href="https://github.com/zhenghuiyu06" target="_blank" class="btn-secondary">GitHub 主页</a>
       <a href="mailto:y685100@163.com" class="btn-secondary">发邮件联系</a>
     </div>
   </div>
@@ -187,10 +213,10 @@ a.contact-value:hover{color:#5DCAA5}
   </div>
 
   <div class="stats-bar">
-    <div class="stat"><div class="stat-num">6</div><div class="stat-label">独立 / 团队项目</div></div>
+    <div class="stat"><div class="stat-num">13+</div><div class="stat-label">独立 / 开源项目</div></div>
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">开源 Agent Skills</div></div>
     <div class="stat"><div class="stat-num">1st</div><div class="stat-label">专业绩点排名</div></div>
     <div class="stat"><div class="stat-num">国家级</div><div class="stat-label">社科基金项目参与</div></div>
-    <div class="stat"><div class="stat-num">2+</div><div class="stat-label">AI 行业峰会参与</div></div>
   </div>
 </div>
 
@@ -200,106 +226,262 @@ a.contact-value:hover{color:#5DCAA5}
   <div class="abilities-grid">
     <div class="ability-card fi">
       <div class="ability-num">01</div>
-      <div class="ability-title">前沿 AI 工具应用与效能评估</div>
-      <div class="ability-en">AI Tool Integration & Evaluation</div>
-      <p class="ability-desc">深度跟进 AI 行业动态，熟练使用 Claude、Cursor、CodeX、Lovable 等工具完成实际项目交付。不止于使用——在张謇诗歌可视化、JD简历工具等项目中，独立完成从工具选型到落地部署的全流程。</p>
+      <div class="ability-title">前沿 AI 工具应用与 Agent Skill 沉淀</div>
+      <div class="ability-en">AI Workflow & Agent Skills</div>
+      <p class="ability-desc">深度跟进 AI 生态，熟练使用 Claude、Cursor、CodeX、Lovable 等工具完成全栈与跨端交付，并将可复用流程沉淀为 5+ 开源 Agent Skills（覆盖古籍抓取、YouTube 选题调研、图文视频生成、英文写作降 AI 率与考研真题蒸馏）。</p>
     </div>
     <div class="ability-card fi">
       <div class="ability-num">02</div>
-      <div class="ability-title">0-1 商业闭环与项目交付</div>
-      <div class="ability-en">0-1 Project Delivery</div>
-      <p class="ability-desc">独立主导多个从零到一的项目，包括高考志愿咨询商业项目和 JD 简历工具开发。具备需求收集、流程设计、结果交付的完整执行能力，在资源有限的环境下完成闭环。</p>
+      <div class="ability-title">0-1 产品设计与商业闭环交付</div>
+      <div class="ability-en">0-1 Product & Business Delivery</div>
+      <p class="ability-desc">独立主导从需求洞察、原型开发到上线交付的完整闭环，覆盖 macOS 原生应用（HangTodo 书签待办）、本地优先英语复习工具（词汇回忆室）、RPG 风格 JD 简历助手与高考志愿咨询商业服务。</p>
     </div>
     <div class="ability-card fi">
       <div class="ability-num">03</div>
-      <div class="ability-title">结构化知识沉淀与数字叙事</div>
-      <div class="ability-en">Structured Documentation</div>
-      <p class="ability-desc">数字人文专业背景，擅长将复杂信息转化为可读的结构化内容。参与国家社科基金项目，习惯用 Notion、飞书建立知识体系，能独立产出高标准文档与汇报材料。</p>
+      <div class="ability-title">数字人文研究与跨媒介互动叙事</div>
+      <div class="ability-en">Digital Humanities & Interactive Narrative</div>
+      <p class="ability-desc">数字人文专业绩点第一，参与国家社科基金《尔雅》本体构建，擅长把古籍文献与地方文化做成“可玩、可交互”的数字作品——独立打造《张謇诗路》互动地图与雾客松参赛互动游戏《山城有解》。</p>
     </div>
     <div class="ability-card fi">
       <div class="ability-num">04</div>
-      <div class="ability-title">流量杠杆与新媒体运营</div>
-      <div class="ability-en">Traffic Leverage & Operations</div>
-      <p class="ability-desc">在小红书、抖音探索 AI 内容创作，结合技术热点与用户需求持续输出。理解平台传播逻辑，正在构建以 AI 工具评测为核心的个人内容矩阵。</p>
+      <div class="ability-title">内容调研、视频工作流与新媒体运营</div>
+      <div class="ability-en">Content Research & Operations</div>
+      <p class="ability-desc">在小红书、抖音持续运营“真会AI”个人内容矩阵，并结合自研 YouTube 低粉爆款调研 Skill 与音频优先视频制作工作流，打通从选题核实、脚本打磨到内容发布的数据化闭环。</p>
     </div>
   </div>
 </section>
 
 <div class="projects-bg" id="projects">
   <div class="projects-inner">
-    <p class="section-label fi">Projects</p>
-    <h2 class="section-title fi">项目经历</h2>
+    <div class="projects-head fi">
+      <div>
+        <p class="section-label">Projects</p>
+        <h2 class="section-title">项目经历</h2>
+      </div>
+      <div class="project-filters" role="tablist" aria-label="项目分类筛选">
+        <button class="filter-btn active" data-filter="all">全部 (13)</button>
+        <button class="filter-btn" data-filter="dh">数字人文与互动叙事 (4)</button>
+        <button class="filter-btn" data-filter="product">AI 产品与商业实践 (5)</button>
+        <button class="filter-btn" data-filter="skills">开源 Agent Skills (4)</button>
+      </div>
+    </div>
 
-    <div class="project-group">
+    <!-- Group 1: 数字人文与互动叙事 -->
+    <div class="project-group" data-category="dh">
       <div class="group-header fi">
-        <span class="group-tag">📜 数字人文方向</span>
+        <span class="group-tag">📜 数字人文与互动叙事</span>
         <span class="group-line"></span>
       </div>
-      <div class="projects-grid">
+      <div class="projects-grid-2">
+        <div class="project-card fi">
+          <img class="project-img" src="images/shancheng-youjie.jpg" alt="山城有解 实机演示">
+          <div class="project-body">
+            <span class="project-badge badge-new">✦ 雾客松 WAKEATHON 2027</span>
+            <div class="project-name">《山城有解》互动解惑游戏</div>
+            <p class="project-desc">“说出心里的一团雾，它会变成一栋重庆的楼，你亲手把雾拨开，自己找到出口。”融合重庆白象居立体地形与王阳明心学提问，采用原生 WebGL2 流体拨雾、免模型帧差摄像头挥手交互与 Web Audio 实时合成音效，零外部音频依赖、单文件离线可玩，含完整回归与随机压力测试。</p>
+            <div class="project-tags"><span class="tag">WebGL2</span><span class="tag">流体拨雾</span><span class="tag">摄像头交互</span><span class="tag">Web Audio</span><span class="tag">AI × 游戏</span></div>
+            <div class="project-links">
+              <a href="https://github.com/zhenghuiyu06/shancheng-youjie" target="_blank" class="project-link">查看项目与演示 →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card fi">
+          <img class="project-img" src="images/zhangjian-viz.png" alt="张謇诗路 南通漫游">
+          <div class="project-body">
+            <span class="project-badge badge-solo">✦ 独立项目 · 持续迭代</span>
+            <div class="project-name">张謇诗路 · 南通漫游 &amp; 时空罗盘</div>
+            <p class="project-desc">将张謇诗歌文本与通吕运河工业遗产转化为可交互数字人文地图，串联南通各地写作地标、文旅漫游动线、视觉短片与演讲展示页。从初版时空罗盘持续演进至完整互动文旅网站，独立完成数据整理、前端开发与部署上线。</p>
+            <div class="project-tags"><span class="tag">数字人文</span><span class="tag">地理叙事</span><span class="tag">Leaflet / ECharts</span><span class="tag">跨媒体呈现</span></div>
+            <div class="project-links">
+              <a href="https://loveeti.top" target="_blank" class="project-link">访问网站 →</a>
+              <a href="https://github.com/zhenghuiyu06/zhangjian-poetry-map" target="_blank" class="project-link project-link-muted">诗路源码 →</a>
+              <a href="https://github.com/zhenghuiyu06/Zhang-Jian-s-Footprint-Map" target="_blank" class="project-link project-link-muted">时空罗盘 →</a>
+            </div>
+          </div>
+        </div>
+
         <div class="project-card fi">
           <img class="project-img" src="images/erya.png" alt="尔雅本体构建 Leaf-Writer">
           <div class="project-body">
             <span class="project-badge badge-national">🏛 国家社科基金</span>
-            <div class="project-name">尔雅本体构建</div>
-            <p class="project-desc">参与国家社科基金项目，使用 Leaf-Writer 完成古籍文本语义标注工作，协助项目组完成从文献解读到结构化数据交付的流程。</p>
+            <div class="project-name">《尔雅》本体构建</div>
+            <p class="project-desc">参与国家社科基金项目，使用 Leaf-Writer 完成古籍文本语义标注工作，协助项目组完成从传统文献解读、本体规范对齐到结构化知识数据交付的标准化流程。</p>
             <div class="project-tags"><span class="tag">Leaf-Writer</span><span class="tag">本体构建</span><span class="tag">语义标注</span><span class="tag">数字人文</span></div>
           </div>
         </div>
-        <div class="project-card fi">
-          <img class="project-img" src="images/zhangjian-viz.png" alt="张謇诗歌可视化">
-          <div class="project-body">
-            <span class="project-badge badge-solo">✦ 独立项目</span>
-            <div class="project-name">张謇诗歌可视化</div>
-            <p class="project-desc">将张謇诗歌文本转化为可交互地图网站，标注南通各地诗歌写作地点，结合文旅视角呈现传统文学的地理叙事。后续计划接入南通文旅资源数据，探索诗歌地点与旅游动线的结合路径。使用 Vibe Coding + AI 工具独立完成开发与部署。</p>
-            <div class="project-tags"><span class="tag">数字人文</span><span class="tag">音频可视化</span><span class="tag">跨媒体叙事</span></div>
-            <a href="https://loveeti.top" target="_blank" class="project-link">访问网站 →</a>
-          </div>
-        </div>
+
         <div class="project-card fi">
           <img class="project-img" src="images/ancientbooks-fetch.png" alt="ancientbooks-fetch">
           <div class="project-body">
-            <span class="project-badge badge-open">⌥ 开源项目</span>
+            <span class="project-badge badge-open">⌥ 开源工具 / Agent Skill</span>
             <div class="project-name">ancientbooks-fetch</div>
-            <p class="project-desc">独立开发 Python 自动化脚本，用于从古籍数据库批量提取文本。相比人工逐条复制需要约 3 小时，脚本处理同等数据量仅需 10 分钟，效率提升 18 倍，显著降低数字人文研究的数据获取门槛。项目已开源。</p>
-            <div class="project-tags"><span class="tag">Python</span><span class="tag">自动化脚本</span><span class="tag">古籍数字化</span></div>
-            <a href="https://github.com/zhenghuiyu06/ancientbooks-fetch" target="_blank" class="project-link">查看源码 →</a>
+            <p class="project-desc">独立开发的中华经典古籍库自动化抓取与多格式导出工具（支持 HTML / PDF / TXT），并封装为可复用 Agent Skill。相比人工逐条复制需约 3 小时，脚本仅需 10 分钟即可完成，效率提升 18 倍。</p>
+            <div class="project-tags"><span class="tag">Python</span><span class="tag">自动化脚本</span><span class="tag">古籍数字化</span><span class="tag">Agent Skill</span></div>
+            <div class="project-links">
+              <a href="https://github.com/zhenghuiyu06/ancientbooks-fetch" target="_blank" class="project-link">查看源码 →</a>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="project-group">
+    <!-- Group 2: AI 产品开发与商业实践 -->
+    <div class="project-group" data-category="product">
       <div class="group-header fi">
-        <span class="group-tag">⚡ AI 工具与商业实践</span>
+        <span class="group-tag">⚡ AI 产品开发与商业实践</span>
         <span class="group-line"></span>
       </div>
       <div class="projects-grid">
+        <div class="project-card fi">
+          <div class="project-cover-svg cover-bookmark" aria-hidden="true">
+            <svg width="240" height="160" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="120" y1="0" x2="120" y2="34" stroke="#1A5C48" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M84 34C84 30.6863 86.6863 28 90 28H150C153.314 28 156 30.6863 156 34V136L120 116L84 136V34Z" fill="#FFFFFF" stroke="#1A5C48" stroke-width="1.5"/>
+              <circle cx="120" cy="44" r="4" fill="#1A5C48"/>
+              <line x1="98" y1="64" x2="142" y2="64" stroke="#1A5C48" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+              <line x1="98" y1="78" x2="134" y2="78" stroke="#1A5C48" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+              <line x1="98" y1="92" x2="138" y2="92" stroke="#1A5C48" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="52" cy="48" r="3" fill="#1A5C48" fill-opacity="0.25"/>
+              <circle cx="188" cy="64" r="4" fill="#1A5C48" fill-opacity="0.18"/>
+              <circle cx="62" cy="112" r="2.5" fill="#1A5C48" fill-opacity="0.2"/>
+              <circle cx="182" cy="118" r="2.5" fill="#1A5C48" fill-opacity="0.3"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <span class="project-badge badge-open">⌥ macOS 原生开源</span>
+            <div class="project-name">HangTodo · Bookmark Edition</div>
+            <p class="project-desc">基于 Swift 定制开发的 macOS 原生书签挂绳待办应用：手作燕尾书签质感、圣诞初雪与四季动态氛围、自然微风摆动物理引擎、完成打卡礼花反馈，以及外部 JSON 实时热重载能力。</p>
+            <div class="project-tags"><span class="tag">Swift</span><span class="tag">macOS 原生</span><span class="tag">物理动效</span><span class="tag">JSON 热重载</span></div>
+            <div class="project-links">
+              <a href="https://github.com/zhenghuiyu06/HangTodo-Bookmark" target="_blank" class="project-link">查看源码 →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card fi">
+          <div class="project-cover-svg cover-vocab" aria-hidden="true">
+            <svg width="240" height="160" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="44" y="34" width="136" height="86" rx="12" fill="#FFFFFF" fill-opacity="0.65" stroke="#1A5C48" stroke-opacity="0.2" stroke-width="1.2" transform="rotate(-4 112 77)"/>
+              <rect x="52" y="32" width="136" height="88" rx="12" fill="#FFFFFF" stroke="#1A5C48" stroke-width="1.5"/>
+              <rect x="68" y="48" width="46" height="14" rx="7" fill="#EBF7F1"/>
+              <line x1="68" y1="76" x2="164" y2="76" stroke="#141412" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="68" y1="92" x2="140" y2="92" stroke="#6A6A65" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="76" cy="107" r="4" fill="#1A5C48"/>
+              <circle cx="92" cy="107" r="4" fill="#1A5C48" fill-opacity="0.45"/>
+              <circle cx="108" cy="107" r="4" fill="#1A5C48" fill-opacity="0.2"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <span class="project-badge badge-open">⌥ 开源 Web 应用</span>
+            <div class="project-name">词汇回忆室 (Vocabulary Recall Room)</div>
+            <p class="project-desc">本地优先的英语词汇主动回忆与间隔复习工具，支持照片 OCR 拍照录词、三档回忆强度反馈、完整学习曲线记录与 PDF 复习单导出，同时内置标准化 Agent Skill 工作流。</p>
+            <div class="project-tags"><span class="tag">TypeScript</span><span class="tag">照片 OCR</span><span class="tag">间隔重复</span><span class="tag">PDF 导出</span></div>
+            <div class="project-links">
+              <a href="https://github.com/zhenghuiyu06/vocabulary-recall-room" target="_blank" class="project-link">查看源码 →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card fi">
+          <img class="project-img" src="images/jd-resume.png" alt="JobQuest Companion JD简历智能修改工具">
+          <div class="project-body">
+            <span class="project-badge badge-solo">✦ 独立开发</span>
+            <div class="project-name">JobQuest Companion（JD 简历助手）</div>
+            <p class="project-desc">赛博朋克 RPG 风格的 AI 求职辅助工具：输入目标岗位 JD 后自动执行岗位匹配度侦察、简历关键词锻造与模拟面试试炼。使用 Lovable + Cursor 搭建前端，接入 DeepSeek API 完成语义分析与全流程上线。</p>
+            <div class="project-tags"><span class="tag">React / TS</span><span class="tag">DeepSeek API</span><span class="tag">Vibe Coding</span></div>
+            <div class="project-links">
+              <a href="https://github.com/zhenghuiyu06/jobquest-companion" target="_blank" class="project-link">查看源码 →</a>
+            </div>
+          </div>
+        </div>
+
         <div class="project-card fi">
           <img class="project-img" src="images/tvirus-1.png" alt="T病毒社交">
           <div class="project-body">
             <span class="project-badge badge-award">🥉 南通大学三等奖</span>
             <div class="project-name">T 病毒社交</div>
-            <p class="project-desc">针对大型活动中无法快速互换联系方式的场景痛点，与团队共同开发的活动社交工具，支持名片创建与兴趣匹配，解决高密度人群的即时连接问题。</p>
+            <p class="project-desc">针对大型线下活动中无法快速互换联系方式的场景痛点，与团队共同开发的活动破冰社交工具，支持轻量名片创建与兴趣匹配，解决高密度人群的即时连接问题。</p>
             <div class="project-tags"><span class="tag">黑客松</span><span class="tag">团队协作</span><span class="tag">场景化产品</span></div>
           </div>
         </div>
+
         <div class="project-card fi">
-          <img class="project-img" src="images/jd-resume.png" alt="JD简历智能修改工具">
+          <div class="project-cover-svg cover-gaokao" aria-hidden="true">
+            <svg width="240" height="160" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="120" cy="80" r="52" stroke="#1A5C48" stroke-opacity="0.18" stroke-width="1.2"/>
+              <circle cx="120" cy="80" r="34" stroke="#1A5C48" stroke-opacity="0.35" stroke-width="1.2"/>
+              <circle cx="120" cy="80" r="14" fill="#1A5C48" fill-opacity="0.14" stroke="#1A5C48" stroke-width="1.5"/>
+              <circle cx="120" cy="80" r="4" fill="#1A5C48"/>
+              <path d="M120 20V34M120 126V140M60 80H74M166 80H180" stroke="#1A5C48" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
           <div class="project-body">
-            <span class="project-badge badge-solo">✦ 独立开发</span>
-            <div class="project-name">JD 简历智能修改工具</div>
-            <p class="project-desc">输入目标岗位描述（JD），自动分析关键词并输出对应能力匹配建议，帮助求职者快速对齐岗位需求。使用 Lovable + Cursor 搭建前端，接入 DeepSeek API 实现语义分析，独立完成从需求设计到功能上线的全流程。</p>
-            <div class="project-tags"><span class="tag">AI 工具</span><span class="tag">Vibe Coding</span><span class="tag">自动化</span></div>
-            <a href="https://github.com/zhenghuiyu06/jobquest-companion" target="_blank" class="project-link">查看项目 →</a>
+            <span class="project-badge badge-solo">✦ 独立商业闭环</span>
+            <div class="project-name">高考志愿填报咨询</div>
+            <p class="project-desc">独立主导需求调研、院校数据整理到方案交付全流程。2024 年暑期服务 8 个家庭（客单价 888 元/户），所有学生均录取至满意院校，满意度 100%。结合 AI 工具辅助院校匹配与专业分析，跑通完整商业闭环。</p>
+            <div class="project-tags"><span class="tag">需求分析</span><span class="tag">商业变现</span><span class="tag">100% 满意度</span></div>
           </div>
         </div>
-        <div class="project-card fi">
-          <div class="project-img-placeholder">🎯</div>
-          <div class="project-body">
-            <span class="project-badge badge-solo">✦ 独立商业</span>
-            <div class="project-name">高考志愿填报咨询</div>
-            <p class="project-desc">独立主导高考志愿填报咨询项目，完成从需求收集、院校数据整理到方案交付的全流程。2024年暑期服务 8 个家庭，收费 888 元/户，所有学生均填报至满意院校，客户满意度 100%。结合 AI 工具辅助院校匹配与专业分析，实现完整商业闭环。</p>
-            <div class="project-tags"><span class="tag">需求分析</span><span class="tag">项目管理</span><span class="tag">独立交付</span></div>
+      </div>
+    </div>
+
+    <!-- Group 3: 开源 Agent Skills 生态 -->
+    <div class="project-group" data-category="skills">
+      <div class="group-header fi">
+        <span class="group-tag">🧩 开源 Agent Skills 生态</span>
+        <span class="group-line"></span>
+      </div>
+      <div class="skills-showcase-grid">
+        <div class="skill-project-card fi">
+          <div class="skill-card-top">
+            <span class="project-badge badge-open">⌥ Content Research Skill</span>
+            <span class="skill-card-slug">youtube-material-research-skill</span>
+          </div>
+          <div class="project-name">YouTube 爆款素材调研 Skill</div>
+          <p class="project-desc">面向内容创作者的可复用 Agent Skill：自动核实低粉爆款视频、挖掘英语区 AI 热门选题、分析用户搜索意图与 SEO，并输出结构化脚本与 Mac 录屏交接清单。</p>
+          <div class="project-tags"><span class="tag">YouTube SEO</span><span class="tag">选题调研</span><span class="tag">Agent Skill</span></div>
+          <div class="project-links">
+            <a href="https://github.com/zhenghuiyu06/youtube-material-research-skill" target="_blank" class="project-link">查看仓库 →</a>
+          </div>
+        </div>
+
+        <div class="skill-project-card fi">
+          <div class="skill-card-top">
+            <span class="project-badge badge-open">⌥ Video Workflow Skill</span>
+            <span class="skill-card-slug">image-story-video-wizard</span>
+          </div>
+          <div class="project-name">Image Story Video Wizard</div>
+          <p class="project-desc">音频优先（Audio-first）、带关键节点确认门控的图文故事视频制作 Skill（适配 Codex 与 WorkBuddy），规范从大纲、分镜素材到成片交付的全链路协作。</p>
+          <div class="project-tags"><span class="tag">音频优先</span><span class="tag">确认门控</span><span class="tag">视频工作流</span></div>
+          <div class="project-links">
+            <a href="https://github.com/zhenghuiyu06/image-story-video-wizard" target="_blank" class="project-link">查看仓库 →</a>
+          </div>
+        </div>
+
+        <div class="skill-project-card fi">
+          <div class="skill-card-top">
+            <span class="project-badge badge-open">⌥ Writing Polish Skill</span>
+            <span class="skill-card-slug">lower-english-ai-rate</span>
+          </div>
+          <div class="project-name">降低英文 AI 率（Lower English AI Rate）</div>
+          <p class="project-desc">面向英文学术与专栏写作的 Codex Skill：精准识别模板化句式与高频“AI 腔”，在不改变事实论据与原意的前提下进行自然地道的人类风格改写。</p>
+          <div class="project-tags"><span class="tag">英文润色</span><span class="tag">去 AI 腔</span><span class="tag">Codex Skill</span></div>
+          <div class="project-links">
+            <a href="https://github.com/zhenghuiyu06/lower-english-ai-rate" target="_blank" class="project-link">查看仓库 →</a>
+          </div>
+        </div>
+
+        <div class="skill-project-card fi">
+          <div class="skill-card-top">
+            <span class="project-badge badge-open">⌥ Exam Prep Skill</span>
+            <span class="skill-card-slug">kaoyan-english-one-distill</span>
+          </div>
+          <div class="project-name">考研英语一真题蒸馏 Skill</div>
+          <p class="project-desc">基于 2010–2025 年历年真题命题趋势沉淀的备考 Skill，内置错因诊断量表与趋势笔记，支持仿真题训练、逐题精讲、作文批改与个性化冲刺规划。</p>
+          <div class="project-tags"><span class="tag">知识蒸馏</span><span class="tag">错因诊断</span><span class="tag">教育 AI</span></div>
+          <div class="project-links">
+            <a href="https://github.com/zhenghuiyu06/kaoyan-english-one-distill" target="_blank" class="project-link">查看仓库 →</a>
           </div>
         </div>
       </div>
@@ -312,20 +494,20 @@ a.contact-value:hover{color:#5DCAA5}
   <h2 class="section-title fi">技能栈</h2>
   <div class="skills-grid">
     <div class="fi">
-      <div class="skill-group-name">AI 工具矩阵</div>
-      <div class="skill-pills"><span class="skill-pill">Claude</span><span class="skill-pill">Cursor</span><span class="skill-pill">CodeX</span><span class="skill-pill">ChatGPT</span><span class="skill-pill">Vibe Coding</span></div>
+      <div class="skill-group-name">AI 与 Agent 生态</div>
+      <div class="skill-pills"><span class="skill-pill">Claude</span><span class="skill-pill">Cursor</span><span class="skill-pill">CodeX</span><span class="skill-pill">Agent Skills</span><span class="skill-pill">Vibe Coding</span><span class="skill-pill">Prompt / MCP</span></div>
     </div>
     <div class="fi">
-      <div class="skill-group-name">协作与效率</div>
-      <div class="skill-pills"><span class="skill-pill">Notion</span><span class="skill-pill">飞书</span><span class="skill-pill">钉钉</span><span class="skill-pill">GitHub</span></div>
+      <div class="skill-group-name">全栈与互动开发</div>
+      <div class="skill-pills"><span class="skill-pill">HTML / CSS / JS</span><span class="skill-pill">React / TypeScript</span><span class="skill-pill">WebGL2 / Canvas</span><span class="skill-pill">Swift (macOS)</span><span class="skill-pill">Python 脚本</span></div>
     </div>
     <div class="fi">
-      <div class="skill-group-name">数据与办公</div>
-      <div class="skill-pills"><span class="skill-pill">Excel 数据透视</span><span class="skill-pill">Python 脚本</span><span class="skill-pill">计算机二级</span></div>
+      <div class="skill-group-name">协作与增长运营</div>
+      <div class="skill-pills"><span class="skill-pill">GitHub</span><span class="skill-pill">Notion</span><span class="skill-pill">飞书</span><span class="skill-pill">小红书 / 抖音</span><span class="skill-pill">YouTube 调研</span></div>
     </div>
     <div class="fi">
-      <div class="skill-group-name">学术工具</div>
-      <div class="skill-pills"><span class="skill-pill">Leaf-Writer</span><span class="skill-pill">本体构建</span><span class="skill-pill">语义标注</span></div>
+      <div class="skill-group-name">数字人文与数据</div>
+      <div class="skill-pills"><span class="skill-pill">Leaf-Writer</span><span class="skill-pill">本体构建</span><span class="skill-pill">语义标注</span><span class="skill-pill">GIS 诗歌地图</span><span class="skill-pill">Excel 数据透视</span></div>
     </div>
   </div>
 </section>
@@ -384,7 +566,7 @@ a.contact-value:hover{color:#5DCAA5}
       <div><div class="contact-label">求职城市</div><span class="contact-value">上海 · 杭州 · 江浙沪</span></div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 俞政晖 · 数字人文 × AI 产品运营</span>
+      <span>© 2026 俞政晖 · 数字人文 × AI 产品运营</span>
       <span>南通大学杏林学院</span>
     </div>
   </div>
@@ -392,7 +574,24 @@ a.contact-value:hover{color:#5DCAA5}
 
 <script>
 const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}})},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.fi').forEach((el,i)=>{el.style.transitionDelay=`${(i%5)*0.08}s`;obs.observe(el)});
+document.querySelectorAll('.fi').forEach((el,i)=>{el.style.transitionDelay=`${(i%5)*0.06}s`;obs.observe(el)});
+
+const filterBtns=document.querySelectorAll('.filter-btn');
+const groups=document.querySelectorAll('.project-group');
+filterBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    filterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const target=btn.dataset.filter;
+    groups.forEach(g=>{
+      const show=(target==='all'||g.dataset.category===target);
+      g.classList.toggle('hidden',!show);
+      if(show){
+        g.querySelectorAll('.fi').forEach(el=>el.classList.add('on'));
+      }
+    });
+  });
+});
 </script>
 </body>
 </html>

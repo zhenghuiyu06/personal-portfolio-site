@@ -1,24 +1,22 @@
-# Personal Portfolio Site — 俞政晖（Yu Zhenghui）· AIプロダクト運営
+# Personal Portfolio Site — 俞政暉 · AI プロダクトオペレーション
 
 > 🌐 **言語 / Languages**: [简体中文](../../README.md) | [English](./README.en.md) | **日本語** | [한국어](./README.ko.md)
 
-純粋なネイティブ HTML5 と CSS3 で構築された、エディトリアル風のミニマルな個人ポートフォリオ＆オンライン職務経歴書サイトです。ビルドツールや外部フレームワークへの依存は一切ありません。**「俞政晖 · AIプロダクト運営（AI Product Operations）」** のポジショニングを軸に、コアスキル、代表的なプロジェクト実績、技術スタック、イベント参加歴、受賞歴、連絡先をレスポンシブな単一ページに集約しています。
+公開サイト：https://zhenghuiyu06.github.io/personal-portfolio-site/
+
+純粋な HTML5 と CSS3 のみで構築した、エディトリアルスタイルのミニマルな個人ポートフォリオ兼オンライン履歴書サイトです。フレームワークやビルドツールに依存せず、**「デジタル・ヒューマニティーズ × AI プロダクトオペレーション」** を軸に、コア能力、13 件の代表プロジェクトおよびオープンソース Agent Skills、スキルスタック、イベント参加実績・受賞歴を 1 ページで分かりやすく紹介しています。
 
 ---
 
 ## ✨ 主な特徴
 
-- **エディトリアル調のミニマルデザイン**：温かみのあるオフホワイト（`#FAFAF7` / `#F2F2ED`）をベースに、深いフォレストグリーン（`#1A5C48`）をアクセントカラーとして採用。Google Fonts のセリフ体 `Cormorant Garamond` とサンセリフ体 `Outfit` を組み合わせ、雑誌のように洗練された読みやすさを実現しています。
-- **ゼロ依存の単一ファイル構成**：レイアウト、スタイル、インタラクションのすべてが単一の [index.html](../../index.html) と静的画像アセットのみで構成されており、Node.js のビルド環境や外部 JS フレームワークなしで即座に動作します。
-- **体系的な情報アーキテクチャ**：
-  - **すりガラス風ナビゲーションバー (`nav`)**：`backdrop-filter: blur(24px)` を用いた固定ヘッダーとスムーズスクロール。
-  - **ヒーローセクション＆実績データバー (`.hero` & `.stats-bar`)**：有機的な曲線フレームのプロフィール写真、キャッチコピー、アクションボタン、主要実績数値バーを配置した2カラム構成。
-  - **コアコンピテンシー (`.abilities-grid`)**：ナンバリングと中英バイリンガル見出し、ホバー時のグラデーション演出を備えた2カラムの能力紹介カード。
-  - **カテゴリー別プロジェクト実績 (`.projects-grid`)**：カテゴリーバッジ（国家級 / 受賞 / 個人開発 / オープンソース）、プレビュー画像、技術タグ、外部リンクを備えたプロジェクトカード群。
-  - **スキルマトリクス (`.skills-grid`)**：4カラムのピル型タグ（`.skill-pill`）によるスキルセット一覧。
-  - **イベント＆受賞歴 (`.events-grid` & `.honors-row`)**：業界・コミュニティイベントへの参加写真や受賞実績を紹介するビジュアルカード。
-  - **ハイコントラストなフッター (`footer`)**：ダークトーンで引き締めた連絡先セクション。
-- **レスポンシブ対応＆滑らかなアニメーション**：CSS Grid / Flexbox と `@media (max-width: 900px)` によりデスクトップからスマートフォンまで最適化。`cubic-bezier` による登場アニメーションとスクロール連動のフェードイン演出を備えています。
+- **エディトリアル調のミニマルデザイン**：温かみのあるアイボリー基調（`#FAFAF7` / `#F2F2ED`）に深緑のアクセント（`#1A5C48`）を合わせ、`Cormorant Garamond` と `Outfit` による洗練されたタイポグラフィを採用しています。
+- **ゼロ依存のシングルファイル構成**：HTML・CSS・軽量スクリプトを [index.html](../../index.html) に集約し、ビルド手順なしで即座に公開可能です。
+- **3 カテゴリ・13 件のプロジェクト＆絞り込みフィルター**：
+  - **📜 デジタル・ヒューマニティーズ＆インタラクティブ表現（4 件）**：『山城有解』（WAKEATHON 2027 WebGL2 体験ゲーム）、『張謇詩路・南通漫遊＆時空羅針盤』、国家社会科学基金『爾雅』オントロジー構築、`ancientbooks-fetch`。
+  - **⚡ AI プロダクト開発＆ビジネス実践（5 件）**：`HangTodo · Bookmark Edition`（macOS ネイティブ Swift アプリ）、『語彙リコールルーム』、`JobQuest Companion`、`Tウイルス社交`（ハッカソン 3 等賞）、大学受験進路コンサルティング事業。
+  - **🧩 オープンソース Agent Skills エコシステム（4 件）**：`youtube-material-research-skill`、`image-story-video-wizard`、`lower-english-ai-rate`、`kaoyan-english-one-distill`。
+- **レスポンシブ＆スムーズな操作感**：カテゴリフィルター、すりガラス調の固定ナビゲーション、および `IntersectionObserver` によるスクロール表示アニメーションを備えています。
 
 ---
 
@@ -26,69 +24,36 @@
 
 ```text
 personal-portfolio-site/
-├── index.html                   # ポートフォリオ本体（HTML5 + 埋め込み CSS・スクリプト）
-├── images/                      # プロフィール・プロジェクト・イベント用の画像アセット
-│   ├── avatar.jpg               # プロフィール写真
-│   ├── erya.png                 # プロジェクトプレビュー画像
-│   ├── zhangjian-viz.png        # プロジェクトプレビュー画像（張謇足跡可視化）
-│   ├── ancientbooks-fetch.png   # プロジェクトプレビュー画像（古籍取得ツール）
-│   ├── jd-resume.png            # プロジェクトプレビュー画像（JD・履歴書ツール）
-│   ├── tvirus-1.png             # プロジェクトプレビュー画像
-│   ├── 2050-people.jpg          # イベント参加写真
-│   └── dingtalk.jpg             # イベント参加写真
-├── avatar.jpg                   # ルート直下の互換用画像コピー
-├── 2050-people.jpg              # ルート直下の画像コピー
-├── dingtalk.jpg                 # ルート直下の画像コピー
-├── erya.png                     # ルート直下の画像コピー
-├── tvirus-1.png                 # ルート直下の画像コピー
-└── README.md                    # プロジェクトドキュメント
+├── index.html                   # ポートフォリオ本体（HTML5 + インライン CSS / JS）
+├── images/                      # アバター・プロジェクト画面・イベント写真
+│   ├── avatar.jpg
+│   ├── shancheng-youjie.jpg     # 『山城有解』実機デモカバー画像
+│   ├── zhangjian-viz.png        # 張謇詩路ビジュアライゼーション
+│   ├── erya.png                 # 『爾雅』オントロジー画面
+│   ├── ancientbooks-fetch.png
+│   ├── jd-resume.png            # JobQuest Companion 画面
+│   ├── tvirus-1.png
+│   ├── 2050-people.jpg
+│   └── dingtalk.jpg
+├── docs/i18n/                   # 英語・日本語・韓国語ドキュメント
+└── README.md                    # 簡体字中国語メインドキュメント
 ```
 
 ---
 
 ## 🚀 クイックスタート
 
-### 1. リポジトリのクローン
-
 ```bash
 git clone https://github.com/zhenghuiyu06/personal-portfolio-site.git
 cd personal-portfolio-site
-```
-
-### 2. ローカルでのプレビュー
-
-純粋な静的サイトのため、[index.html](../../index.html) をそのままブラウザで開くか、軽量なローカル HTTP サーバーを起動して確認できます。
-
-```bash
-# Python 3 標準の HTTP サーバーを使用する場合
 python3 -m http.server 8000
 ```
 
-起動後、ブラウザで `http://localhost:8000` にアクセスしてください。
+ブラウザで `http://localhost:8000` にアクセスするか、[index.html](../../index.html) を直接開いてプレビューできます。
 
 ---
 
-## 🌐 デプロイ方法
+## 🌐 デプロイ
 
-ビルド工程が不要なため、各種静的ホスティングサービスへそのままデプロイ可能です。
-
-- **GitHub Pages**：リポジトリの **Settings → Pages** を開き、Branch に `main`、フォルダに `/ (root)` を選択して保存します。
-- **Vercel / Netlify / Cloudflare Pages**：GitHub リポジトリをインポートし、**Build Command** を空欄のまま、**Output Directory** を `.`（ルート）に設定します。
-
----
-
-## 🛠️ 技術スタック
-
-- **マークアップ＆スタイリング**：セマンティック HTML5、モダン CSS3（CSS カスタムプロパティ / 変数、CSS Grid、Flexbox、`backdrop-filter`、キーフレームアニメーション）
-- **タイポグラフィ**：Google Fonts（`Cormorant Garamond` ＆ `Outfit`）
-- **ホスティング**：GitHub Pages や各種 CDN にそのまま配信可能な静的ファイル構成
-
----
-
-## 🎨 カスタマイズガイド
-
-このテンプレートをベースに自身のポートフォリオを作成する場合：
-
-1. **テーマカラーの変更**：[index.html](../../index.html) 冒頭の `:root` CSS 変数（`--bg`、`--accent`、`--accent-light`、`--max` など）を編集します。
-2. **テキストと実績の更新**：[index.html](../../index.html) 内のヒーロー、コア能力、プロジェクトカード、スキルタグ、イベント、フッターの各セクションを書き換えます。
-3. **画像の差し替え**：`images/` ディレクトリ内のプロフィール写真やプロジェクトスクリーンショットを差し替え、対応する `<img>` タグの `src` パスを更新します。
+`main` ブランチのルートから **GitHub Pages** に自動公開されています：
+https://zhenghuiyu06.github.io/personal-portfolio-site/
